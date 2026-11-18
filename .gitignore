@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Private challenge documents (never commit, at any depth)
+challenge-rules/
+rules.pdf
