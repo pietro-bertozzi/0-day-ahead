@@ -1,5 +1,7 @@
 # ML artifacts (applies to everything under machine-learning/)
 
+# --- File patterns ---
+
 # Serialized models and checkpoints
 *.pkl
 *.pickle
@@ -26,6 +28,12 @@
 *.feather
 *.arrow
 
+# Experiment databases
+optuna*.db
+*.db
+
+# --- Folder names ---
+
 # Experiment tracking and training logs
 mlruns/
 wandb/
@@ -33,8 +41,6 @@ lightning_logs/
 tensorboard/
 runs/
 catboost_info/
-optuna*.db
-*.db
 
 # Generated outputs and caches
 artifacts/
