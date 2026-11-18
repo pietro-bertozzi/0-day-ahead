@@ -10,12 +10,12 @@ The project follows the [CRISP-DM](https://en.wikipedia.org/wiki/Cross-industry_
 
 | # | Phase | Goal |
 |---|-------|------|
-| 1 | Business understanding | Define the objectives, success criteria and scope of the project. |
-| 2 | Data understanding | Collect the data, explore it and assess its quality. |
-| 3 | Data preparation | Clean, transform and assemble the final dataset used for modeling. |
-| 4 | Modeling | Select and train models, and tune their parameters. |
-| 5 | Evaluation | Assess the models against the business objectives and decide the next step. |
-| 6 | Deployment | Deliver the results: put the model into use, document and hand over. |
+| 1 | [Business understanding](data/1-business-understanding/README.md) | Define the objectives, success criteria and scope of the project. |
+| 2 | [Data understanding](data/2-data-understanding/README.md) | Collect the data, explore it and assess its quality. |
+| 3 | [Data preparation](data/3-data-preparation/README.md) | Clean, transform and assemble the final dataset used for modeling. |
+| 4 | [Modeling](machine-learning/4-modeling/README.md) | Select and train models, and tune their parameters. |
+| 5 | [Evaluation](machine-learning/5-evaluation/README.md) | Assess the models against the business objectives and decide the next step. |
+| 6 | [Deployment](machine-learning/6-deployment/README.md) | Deliver the results: put the model into use, document and hand over. |
 
 The six phases are split between two top-level folders, one per area of work. The data work comes first and feeds the machine-learning work.
 
@@ -35,10 +35,3 @@ The six phases are split between two top-level folders, one per area of work. Th
 |--------------|------|--------|
 | [Andrea Matulli](https://github.com/AndreaMatulli) | Data | 1. Business understanding, 2. Data understanding, 3. Data preparation |
 | [Pietro Bertozzi](https://github.com/pietro-bertozzi) | Machine learning | 4. Modeling, 5. Evaluation, 6. Deployment |
-
-## Where to go next
-
-Each area has its own README with the details of its phases:
-
-1. [data/README.md](data/README.md): Andrea Matulli's data work (phases 1-3).
-2. [machine-learning/README.md](machine-learning/README.md): Pietro Bertozzi's machine-learning work (phases 4-6).
