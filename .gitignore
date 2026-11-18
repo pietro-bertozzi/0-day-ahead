@@ -222,6 +222,46 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# ML artifacts
+
+# File patterns
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.hdf5
+*.keras
+*.pb
+*.tflite
+*.cbm
+*.lgb
+*.xgb
+*.ubj
+*.npy
+*.npz
+*.parquet
+*.feather
+*.arrow
+optuna*.db
+*.db
+
+# Folder names
+mlruns/
+wandb/
+lightning_logs/
+tensorboard/
+runs/
+catboost_info/
+artifacts/
+outputs/
+checkpoints/
+.cache/
+
 # Private challenge documents (never commit, at any depth)
 challenge-rules/
 rules.pdf
