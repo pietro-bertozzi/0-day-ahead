@@ -225,3 +225,9 @@ __marimo__/
 # Private challenge documents (never commit, at any depth)
 challenge-rules/
 rules.pdf
+
+# Private challenge data (never commit, at any depth)
+challenge-data/
+description.txt
+sample_submission.csv
+train.csv
