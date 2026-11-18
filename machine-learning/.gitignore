@@ -1,0 +1,43 @@
+# ML artifacts (applies to everything under machine-learning/)
+
+# Serialized models and checkpoints
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.hdf5
+*.keras
+*.pb
+*.tflite
+*.cbm
+*.lgb
+*.xgb
+*.ubj
+
+# Arrays and intermediate datasets
+*.npy
+*.npz
+*.parquet
+*.feather
+*.arrow
+
+# Experiment tracking and training logs
+mlruns/
+wandb/
+lightning_logs/
+tensorboard/
+runs/
+catboost_info/
+optuna*.db
+*.db
+
+# Generated outputs and caches
+artifacts/
+outputs/
+checkpoints/
+.cache/
