@@ -259,6 +259,8 @@ runs/
 catboost_info/
 artifacts/
 outputs/
+figures/
+plots/
 checkpoints/
 .cache/
 
