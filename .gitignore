@@ -261,6 +261,7 @@ artifacts/
 outputs/
 figures/
 plots/
+processed/
 checkpoints/
 .cache/
 
