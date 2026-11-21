@@ -259,11 +259,16 @@ runs/
 catboost_info/
 artifacts/
 outputs/
-figures/
-plots/
-processed/
 checkpoints/
 .cache/
+
+# Phase outputs (the output of one phase is the input of the next)
+preprocessed/
+figures/
+models/
+predictions/
+metrics/
+submissions/
 
 # Private challenge documents (never commit, at any depth)
 challenge-rules/
