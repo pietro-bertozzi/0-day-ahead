@@ -35,3 +35,31 @@ The six phases are split between two top-level folders, one per area of work. Th
 |--------------|------|--------|
 | [Andrea Matulli](https://github.com/AndreaMatulli) | Data | 1. Business understanding, 2. Data understanding, 3. Data preparation |
 | [Pietro Bertozzi](https://github.com/pietro-bertozzi) | Machine learning | 4. Modeling, 5. Evaluation, 6. Deployment |
+
+## Setup
+
+We share one Python environment, managed with [uv](https://docs.astral.sh/uv/) and defined at the repository root. After [installing uv](https://docs.astral.sh/uv/getting-started/installation/), run:
+
+```bash
+uv sync                          # create or update .venv
+uv run python path/to/script.py  # run a script
+uv run jupyter lab               # open notebooks
+uv add <package>                 # add a dependency
+```
+
+When you add a dependency, commit both `pyproject.toml` and `uv.lock`.
+
+The challenge data is private and not in the repository. Put it in `challenge-data/` at the root.
+
+## Intermediate files
+
+The output of one phase is the input of the next. Each phase writes its output to a subfolder of its own phase folder, for example `data/3-data-preparation/preprocessed/`. These subfolders are gitignored.
+
+| Folder | Content | Phase | Format |
+|--------|---------|-------|--------|
+| `preprocessed/` | Prepared datasets, the handoff from data to machine learning | 3 | Parquet |
+| `figures/` | Plots | any | PNG |
+| `models/` | Trained models | 4 | LightGBM text file, joblib for scikit-learn |
+| `predictions/` | Backtest predictions | 4 | CSV |
+| `metrics/` | Evaluation results | 5 | CSV |
+| `submissions/` | Challenge submissions | 6 | CSV, same layout as `sample_submission.csv` |
