@@ -1,0 +1,52 @@
+{
+ "ids": [
+  1211,
+  1288
+ ],
+ "dataset": [
+  "subset_125+lags",
+  "subset_093+lags",
+  "subset_085+lags",
+  "subset_117+lags",
+  "subset_095+lags",
+  "subset_127+lags",
+  "subset_087+lags",
+  "subset_119+lags",
+  "subset_121+lags",
+  "subset_089+lags",
+  "subset_109+lags",
+  "subset_123+lags",
+  "subset_091+lags",
+  "subset_111+lags",
+  "subset_113+lags",
+  "subset_077+lags",
+  "subset_061+lags",
+  "subset_115+lags",
+  "subset_079+lags",
+  "subset_053+lags",
+  "subset_092+lags",
+  "subset_116+lags",
+  "subset_124+lags",
+  "subset_126+lags",
+  "subset_094+lags",
+  "subset_086+lags"
+ ],
+ "transform": [
+  "identity"
+ ],
+ "model": {
+  "lightgbm": {},
+  "extra_trees": {},
+  "combo": {
+   "members": [
+    "ridge+lightgbm"
+   ]
+  }
+ },
+ "interval": [
+  "conformal"
+ ],
+ "seed": [
+  0
+ ]
+}

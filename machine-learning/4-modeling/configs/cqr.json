@@ -1,0 +1,8 @@
+{
+  "ids": [366, 509],
+  "dataset": ["raw"],
+  "transform": ["identity", "asinh", "log"],
+  "model": {"lightgbm": {"n_estimators": [200, 500], "learning_rate": [0.03, 0.1], "num_leaves": [15, 63], "min_child_samples": [20, 100]}},
+  "interval": ["cqr"],
+  "seed": [0, 1, 2]
+}

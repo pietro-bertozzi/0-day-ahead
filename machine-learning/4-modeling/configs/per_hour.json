@@ -1,0 +1,91 @@
+{
+ "ids": [
+  1147,
+  1210
+ ],
+ "dataset": [
+  "subset_004+lags",
+  "subset_005+lags",
+  "subset_006+lags",
+  "subset_007+lags",
+  "subset_012+lags",
+  "subset_013+lags",
+  "subset_014+lags",
+  "subset_015+lags",
+  "subset_020+lags",
+  "subset_021+lags",
+  "subset_022+lags",
+  "subset_023+lags",
+  "subset_028+lags",
+  "subset_029+lags",
+  "subset_030+lags",
+  "subset_031+lags",
+  "subset_036+lags",
+  "subset_037+lags",
+  "subset_038+lags",
+  "subset_039+lags",
+  "subset_044+lags",
+  "subset_045+lags",
+  "subset_046+lags",
+  "subset_047+lags",
+  "subset_052+lags",
+  "subset_053+lags",
+  "subset_054+lags",
+  "subset_055+lags",
+  "subset_060+lags",
+  "subset_061+lags",
+  "subset_062+lags",
+  "subset_063+lags",
+  "subset_068+lags",
+  "subset_069+lags",
+  "subset_070+lags",
+  "subset_071+lags",
+  "subset_076+lags",
+  "subset_077+lags",
+  "subset_078+lags",
+  "subset_079+lags",
+  "subset_084+lags",
+  "subset_085+lags",
+  "subset_086+lags",
+  "subset_087+lags",
+  "subset_092+lags",
+  "subset_093+lags",
+  "subset_094+lags",
+  "subset_095+lags",
+  "subset_100+lags",
+  "subset_101+lags",
+  "subset_102+lags",
+  "subset_103+lags",
+  "subset_108+lags",
+  "subset_109+lags",
+  "subset_110+lags",
+  "subset_111+lags",
+  "subset_116+lags",
+  "subset_117+lags",
+  "subset_118+lags",
+  "subset_119+lags",
+  "subset_124+lags",
+  "subset_125+lags",
+  "subset_126+lags",
+  "subset_127+lags"
+ ],
+ "transform": [
+  "identity"
+ ],
+ "model": {
+  "per_hour": {
+   "base": [
+    "lasso"
+   ],
+   "alpha": [
+    0.01
+   ]
+  }
+ },
+ "interval": [
+  "conformal"
+ ],
+ "seed": [
+  0
+ ]
+}

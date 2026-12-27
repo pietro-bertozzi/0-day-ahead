@@ -1,0 +1,25 @@
+{
+  "ids": [
+    0,
+    0
+  ],
+  "dataset": [
+    "raw"
+  ],
+  "transform": [
+    "identity"
+  ],
+  "model": {
+    "seasonal_naive": {
+      "lag": [
+        168
+      ]
+    }
+  },
+  "interval": [
+    "conformal"
+  ],
+  "seed": [
+    0
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "ids": [
+    2,
+    356
+  ],
+  "dataset": [
+    "raw"
+  ],
+  "transform": [
+    "identity",
+    "asinh",
+    "log"
+  ],
+  "model": {
+    "seasonal_naive": {
+      "lag": [
+        48
+      ]
+    },
+    "ridge": {
+      "alpha": [
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ]
+    },
+    "lightgbm": {
+      "n_estimators": [
+        200,
+        500
+      ],
+      "learning_rate": [
+        0.03,
+        0.1
+      ],
+      "num_leaves": [
+        15,
+        63
+      ],
+      "min_child_samples": [
+        20,
+        100
+      ]
+    },
+    "extra_trees": {
+      "n_estimators": [
+        200
+      ],
+      "min_samples_leaf": [
+        2,
+        10
+      ],
+      "max_features": [
+        0.3,
+        0.7,
+        1.0
+      ]
+    }
+  },
+  "interval": [
+    "conformal",
+    "quantile"
+  ],
+  "seed": [
+    0,
+    1,
+    2
+  ]
+}

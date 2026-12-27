@@ -1,0 +1,8 @@
+{
+  "ids": [357, 365],
+  "dataset": ["raw"],
+  "transform": ["identity", "asinh", "log"],
+  "model": {"lasso": {"alpha": [0.001, 0.01, 0.1]}},
+  "interval": ["conformal"],
+  "seed": [0]
+}
