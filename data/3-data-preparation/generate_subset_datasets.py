@@ -45,7 +45,7 @@ def assert_roundtrip(
     selected: list[str],
     output_path: Path,
 ) -> None:
-    expected = prepared.numeric_table.loc[:, [*selected, TARGET]]
+    expected = prepared.numeric_table.loc[:, [TARGET, *selected]]
     actual = pd.read_csv(output_path)
     pd.testing.assert_frame_equal(
         expected,
@@ -91,7 +91,7 @@ def generate_subset_datasets(prepared: PreparedFeatures) -> int:
         ]
         output_path = output_dir / f"subset_{subset_id:03d}.csv"
         expected_paths.add(output_path)
-        write_subset(prepared, [*selected, TARGET], output_path)
+        write_subset(prepared, [TARGET, *selected], output_path)
         if subset_id in verification_ids:
             assert_roundtrip(prepared, selected, output_path)
 

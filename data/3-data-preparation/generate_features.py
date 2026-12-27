@@ -18,6 +18,9 @@ import pandas as pd
 
 TARGET = "lmp"
 TIME_COLUMNS = ["week", "weekday", "hour"]
+FORECAST_HORIZON = 48
+RECENT_LMP_WINDOW = 24
+LMP_STD_DDOF = 1
 RAW_FEATURES = [
     ("week", 1),
     ("weekday", 1),
@@ -51,15 +54,67 @@ class PreparedFeatures:
     preprocessed_dir: Path
 
 
+def repeat_value_at_forecast_origin(values: pd.Series) -> pd.Series:
+    """Repeat each 48-hour block's last observed value across its target rows.
+
+    Rows are aligned in consecutive forecast blocks from the beginning of the
+    dataset. For a block beginning at row ``b``, its forecast origin is row
+    ``b - 1``. The first block has no earlier observation and is therefore NaN.
+    A final partial block uses the same convention.
+    """
+
+    positions = pd.Series(range(len(values)), index=values.index)
+    origin_positions = positions - (positions % FORECAST_HORIZON) - 1
+    repeated = pd.Series(float("nan"), index=values.index, dtype="float64")
+    valid = origin_positions >= 0
+    repeated.loc[valid] = values.iloc[
+        origin_positions.loc[valid].to_numpy()
+    ].to_numpy(dtype=float)
+    return repeated
+
+
 def generate_new_features(table: pd.DataFrame) -> list[GeneratedFeature]:
     """Return newly engineered features in permanent append order.
 
-    No engineered features are required yet. Add future columns here without
-    changing or reordering earlier feature definitions.
+    Price and fuel features are constructed from information available at the
+    forecast origin. The recent-LMP standard deviation is the sample standard
+    deviation (``ddof=1``). Add future columns without changing or reordering
+    these definitions.
     """
 
-    del table
-    return []
+    recent_lmp = table[TARGET].rolling(
+        window=RECENT_LMP_WINDOW,
+        min_periods=RECENT_LMP_WINDOW,
+    )
+    return [
+        GeneratedFeature(
+            name="residual_load_local_candidate",
+            values=table["load_local"] - table["solar_local"],
+            available_at_forecast=1,
+        ),
+        GeneratedFeature(
+            name="lmp_lag_48",
+            values=table[TARGET].shift(FORECAST_HORIZON),
+            available_at_forecast=1,
+        ),
+        GeneratedFeature(
+            name="fuel_price_last",
+            values=repeat_value_at_forecast_origin(table["fuel_price"]),
+            available_at_forecast=1,
+        ),
+        GeneratedFeature(
+            name="lmp_mean_last_24",
+            values=repeat_value_at_forecast_origin(recent_lmp.mean()),
+            available_at_forecast=1,
+        ),
+        GeneratedFeature(
+            name="lmp_std_last_24",
+            values=repeat_value_at_forecast_origin(
+                recent_lmp.std(ddof=LMP_STD_DDOF)
+            ),
+            available_at_forecast=1,
+        ),
+    ]
 
 
 def parse_args() -> argparse.Namespace:
